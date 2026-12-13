@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Turn a Zalith Launcher (1.x) checkout into Uranium Launcher. Usage: uranium_rebrand.py <checkout>"""
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -161,8 +162,8 @@ def add_fps_setting(root: Path) -> None:
             binding.uraniumFpsLayout,
             binding.uraniumFpsTitle,
             binding.uraniumFpsValue,
-            arrayOf("Game default", "60 FPS (low-end)", "90 FPS (medium)", "120 FPS (high-end)"),
-            arrayOf("default", "60", "90", "120")
+            arrayOf("Game default", "60 FPS (low-end)", "90 FPS (medium)", "120 FPS (high-end)", "Unlimited"),
+            arrayOf("default", "60", "90", "120", "260")
         )
 
 '''
@@ -201,6 +202,20 @@ def add_elyby(root: Path) -> None:
              re.escape(anchor), code)
 
 
+def add_recorder_manifest(root: Path) -> None:
+    manifest = MODULE + "src/main/AndroidManifest.xml"
+    anchor = '<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />'
+    sub_once(root, manifest, re.escape(anchor),
+             anchor + '\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />')
+    sub_once(root, manifest, r"</application>",
+             '''    <activity android:name="io.github.uraniummc.recorder.RecordPermissionActivity"
+            android:exported="false" android:process=":launcher" android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <service android:name="io.github.uraniummc.recorder.RecorderService"
+            android:exported="false" android:process=":recorder" android:foregroundServiceType="mediaProjection" />
+    </application>''')
+
+
 def rebrand(root: Path) -> None:
     props = MODULE + "gradle.properties"
     sub_once(root, props, r"(?m)^launcher_name=[^\n]*$", "launcher_name=UraniumLauncher")
@@ -230,6 +245,9 @@ def rebrand(root: Path) -> None:
              "val isRelease = false")
     add_fps_setting(root)
     add_elyby(root)
+    add_recorder_manifest(root)
+    # Uranium's own home screen and recorder.
+    shutil.copytree(Path(__file__).resolve().parent / "uranium_overlay", root, dirs_exist_ok=True)
     write_icons(root)
 
 

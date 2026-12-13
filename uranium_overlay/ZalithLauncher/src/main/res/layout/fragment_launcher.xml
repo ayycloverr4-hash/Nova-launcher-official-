@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/fragment_menu_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="@dimen/_6sdp">
+
+    <LinearLayout android:id="@+id/tab_bar" android:layout_width="0dp" android:layout_height="@dimen/_32sdp"
+        android:orientation="horizontal" android:padding="@dimen/_2sdp" android:background="@drawable/uranium_panel"
+        app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+        <TextView android:id="@+id/tab_home" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:gravity="center" android:text="Home" android:textSize="@dimen/_10sdp" android:textColor="#FFFFFF"
+            android:background="@drawable/uranium_tab_on" android:clickable="true" android:focusable="true"/>
+        <TextView android:id="@+id/tab_versions" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:gravity="center" android:text="Versions" android:textSize="@dimen/_10sdp" android:textColor="#FFB3BF"
+            android:background="?android:attr/selectableItemBackground" android:clickable="true" android:focusable="true"/>
+        <TextView android:id="@+id/tab_mods" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:gravity="center" android:text="Mods" android:textSize="@dimen/_10sdp" android:textColor="#FFB3BF"
+            android:background="?android:attr/selectableItemBackground" android:clickable="true" android:focusable="true"/>
+        <TextView android:id="@+id/tab_controls" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:gravity="center" android:text="Controls" android:textSize="@dimen/_10sdp" android:textColor="#FFB3BF"
+            android:background="?android:attr/selectableItemBackground" android:clickable="true" android:focusable="true"/>
+        <TextView android:id="@+id/tab_folder" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:gravity="center" android:text="Folder" android:textSize="@dimen/_10sdp" android:textColor="#FFB3BF"
+            android:background="?android:attr/selectableItemBackground" android:clickable="true" android:focusable="true"/>
+        <TextView android:id="@+id/tab_jar" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:gravity="center" android:text="Run .jar" android:textSize="@dimen/_10sdp" android:textColor="#FFB3BF"
+            android:background="?android:attr/selectableItemBackground" android:clickable="true" android:focusable="true"/>
+        <ImageButton android:id="@+id/record_button" android:layout_width="@dimen/_30sdp" android:layout_height="match_parent"
+            android:background="?android:attr/selectableItemBackgroundBorderless" android:scaleType="centerInside"
+            android:padding="@dimen/_6sdp" android:src="@drawable/uranium_ic_record" android:contentDescription="Record screen" app:tint="#FFFFFF"/>
+        <ImageButton android:id="@+id/download_tab_button" android:layout_width="@dimen/_30sdp" android:layout_height="match_parent"
+            android:background="?android:attr/selectableItemBackgroundBorderless" android:scaleType="centerInside"
+            android:padding="@dimen/_6sdp" android:src="@drawable/ic_download" android:contentDescription="Downloads" app:tint="#FFFFFF"/>
+        <ImageButton android:id="@+id/settings_tab_button" android:layout_width="@dimen/_30sdp" android:layout_height="match_parent"
+            android:background="?android:attr/selectableItemBackgroundBorderless" android:scaleType="centerInside"
+            android:padding="@dimen/_6sdp" android:src="@drawable/ic_menu_settings" android:contentDescription="Settings" app:tint="#FFFFFF"/>
+    </LinearLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/play_layout" android:layout_width="@dimen/_110sdp" android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_6sdp" android:background="@drawable/uranium_panel"
+        app:layout_constraintTop_toBottomOf="@id/tab_bar" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent">
+
+        <include android:id="@+id/view_account" layout="@layout/view_account" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toTopOf="@+id/change_login_button"
+            app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+
+        <TextView android:id="@+id/change_login_button" android:layout_width="0dp" android:layout_height="@dimen/_30sdp"
+            android:layout_margin="@dimen/_8sdp" android:gravity="center" android:text="Change login" android:textColor="#FFFFFF"
+            android:textSize="@dimen/_10sdp" android:textStyle="bold" android:background="@drawable/uranium_outline"
+            android:clickable="true" android:focusable="true"
+            app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/launcher_menu" android:layout_width="0dp" android:layout_height="0dp"
+        android:layout_marginStart="@dimen/_6sdp" android:layout_marginTop="@dimen/_6sdp"
+        app:layout_constraintTop_toBottomOf="@id/tab_bar" app:layout_constraintBottom_toTopOf="@+id/play_buttons_layout"
+        app:layout_constraintStart_toEndOf="@id/play_layout" app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView android:id="@+id/hero_image" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:scaleType="centerCrop" android:src="@drawable/uranium_hero" android:contentDescription="@null"/>
+
+        <ImageView android:id="@+id/logo_button" android:layout_width="@dimen/_54sdp" android:layout_height="@dimen/_60sdp"
+            android:src="@drawable/uranium_logo" android:contentDescription="About Uranium Launcher"
+            app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toTopOf="@+id/hero_title"
+            app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintVertical_chainStyle="packed"/>
+
+        <TextView android:id="@+id/hero_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp" android:text="URANIUM LAUNCHER" android:textColor="#FFFFFF" android:textStyle="bold"
+            android:textSize="@dimen/_22sdp" android:letterSpacing="0.08"
+            app:layout_constraintTop_toBottomOf="@id/logo_button" app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/play_buttons_layout" android:layout_width="0dp" android:layout_height="@dimen/_44sdp"
+        android:layout_marginStart="@dimen/_6sdp" android:layout_marginTop="@dimen/_6sdp" android:background="@drawable/uranium_panel"
+        app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toEndOf="@id/play_layout" app:layout_constraintEnd_toEndOf="parent">
+
+        <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout android:id="@+id/version" android:layout_width="@dimen/_160sdp" android:layout_height="match_parent"
+            app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+            <ImageView android:id="@+id/version_icon" android:layout_width="@dimen/_28sdp" android:layout_height="@dimen/_28sdp"
+                android:layout_marginStart="@dimen/_8sdp" android:layout_centerVertical="true" android:scaleType="centerInside" android:src="@drawable/ic_minecraft"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="@dimen/_8sdp"
+                android:layout_centerVertical="true" android:layout_toEndOf="@id/version_icon" android:orientation="vertical">
+                <TextView android:id="@+id/version_name" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:singleLine="true" android:ellipsize="marquee" android:textColor="#FFFFFF" android:textStyle="bold" android:text="@string/version_no_versions"/>
+                <TextView android:id="@+id/version_info" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:singleLine="true" android:ellipsize="marquee" android:textColor="#FFB3BF" android:textSize="@dimen/_9sdp" android:visibility="gone"/>
+            </LinearLayout>
+        </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+
+        <ImageButton android:id="@+id/manager_profile_button" android:layout_width="@dimen/_32sdp" android:layout_height="@dimen/_32sdp"
+            android:background="?android:attr/selectableItemBackgroundBorderless" android:scaleType="centerInside" android:src="@drawable/ic_setting"
+            android:contentDescription="Version settings" app:tint="#FFFFFF"
+            app:layout_constraintStart_toEndOf="@id/version" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"/>
+
+        <com.movtery.zalithlauncher.ui.view.AnimButton android:id="@+id/play_button" android:layout_width="@dimen/_130sdp" android:layout_height="@dimen/_32sdp"
+            android:layout_marginEnd="@dimen/_8sdp" android:text="@string/main_launch" android:textAllCaps="true" android:textColor="#FFFFFF"
+            android:textStyle="bold" android:background="@drawable/uranium_launch"
+            app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
