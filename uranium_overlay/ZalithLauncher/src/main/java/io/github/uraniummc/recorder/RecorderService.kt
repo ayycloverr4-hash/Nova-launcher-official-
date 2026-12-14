@@ -44,7 +44,7 @@ class RecorderService : Service() {
             return START_NOT_STICKY
         }
         if (recording) return START_NOT_STICKY
-        showNotification()
+        showNotification(intent.getBooleanExtra(EXTRA_MIC, false))
         try {
             start(intent)
         } catch (e: Exception) {
@@ -55,7 +55,7 @@ class RecorderService : Service() {
         return START_NOT_STICKY
     }
 
-    private fun showNotification() {
+    private fun showNotification(mic: Boolean) {
         getSystemService(NotificationManager::class.java).createNotificationChannel(
             NotificationChannel(CHANNEL, "Screen recording", NotificationManager.IMPORTANCE_LOW)
         )
@@ -71,7 +71,9 @@ class RecorderService : Service() {
             .setOngoing(true)
             .build()
         if (Build.VERSION.SDK_INT >= 29) {
-            startForeground(ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
+            var type = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
+            if (mic && Build.VERSION.SDK_INT >= 30) type = type or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+            startForeground(ID, notification, type)
         } else startForeground(ID, notification)
     }
 
@@ -85,18 +87,21 @@ class RecorderService : Service() {
             override fun onStop() = stopSelf()
         }, Handler(Looper.getMainLooper()))
 
-        // 720p keeps the encoder light so high frame rates stay possible. Landscape, like the game.
+        // Lower resolutions keep the encoder light. Landscape, like the game.
         val metrics = resources.displayMetrics
         val long = max(metrics.widthPixels, metrics.heightPixels)
         val short = min(metrics.widthPixels, metrics.heightPixels)
-        val height = min(720, short)
+        val height = min(intent.getIntExtra(EXTRA_HEIGHT, 720), short) / 2 * 2
         val width = (long * height / short) / 16 * 16
-        val refresh = intent.getIntExtra(EXTRA_REFRESH, 60).coerceIn(30, 120)
+        val screen = intent.getIntExtra(EXTRA_REFRESH, 60).coerceIn(30, 120)
+        val refresh = min(intent.getIntExtra(EXTRA_FPS, 60), screen)
+        val mic = intent.getBooleanExtra(EXTRA_MIC, false)
+        val quality = intent.getIntExtra(EXTRA_QUALITY, 2)
 
         var error: Exception? = null
         for (fps in listOf(refresh, 60, 30).filter { it <= refresh }.distinct()) {
             try {
-                recorder = prepare(width, height, fps)
+                recorder = prepare(width, height, fps, quality, mic)
                 display = newProjection.createVirtualDisplay(
                     "UraniumRecorder", width, height, metrics.densityDpi,
                     DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, recorder!!.surface, null, null
@@ -116,7 +121,7 @@ class RecorderService : Service() {
         throw error ?: IllegalStateException("No encoder setting worked")
     }
 
-    private fun prepare(width: Int, height: Int, fps: Int): MediaRecorder {
+    private fun prepare(width: Int, height: Int, fps: Int, quality: Int, mic: Boolean): MediaRecorder {
         val name = "Uranium_" + System.currentTimeMillis() + ".mp4"
         file = if (Build.VERSION.SDK_INT >= 29) {
             val values = ContentValues().apply {
@@ -137,12 +142,20 @@ class RecorderService : Service() {
         @Suppress("DEPRECATION")
         val result = if (Build.VERSION.SDK_INT >= 31) MediaRecorder(this) else MediaRecorder()
         try {
+            if (mic) result.setAudioSource(MediaRecorder.AudioSource.MIC)
             result.setVideoSource(MediaRecorder.VideoSource.SURFACE)
             result.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
             result.setVideoEncoder(MediaRecorder.VideoEncoder.H264)
+            if (mic) {
+                result.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+                result.setAudioSamplingRate(44_100)
+                result.setAudioEncodingBitRate(128_000)
+            }
             result.setVideoSize(width, height)
             result.setVideoFrameRate(fps)
-            result.setVideoEncodingBitRate(if (fps > 60) 16_000_000 else 10_000_000)
+            // Bits per pixel per frame grow with the chosen quality.
+            val bits = (width.toLong() * height * fps * quality / 20).coerceIn(2_000_000L, 40_000_000L)
+            result.setVideoEncodingBitRate(bits.toInt())
             result.setOutputFile(file!!.fileDescriptor)
             result.prepare()
         } catch (e: Exception) {
@@ -191,5 +204,9 @@ class RecorderService : Service() {
         const val EXTRA_CODE = "code"
         const val EXTRA_DATA = "data"
         const val EXTRA_REFRESH = "refresh"
+        const val EXTRA_HEIGHT = "height"
+        const val EXTRA_FPS = "fps"
+        const val EXTRA_QUALITY = "quality"
+        const val EXTRA_MIC = "mic"
     }
 }

@@ -45,21 +45,21 @@ DARK = {
     "background_app_error": "#2A1D1D",
     "background_overlay": "#4A1022",
     "background_status_bar": "#2A0712",
-    "background_menu_top": "#2A0712",
+    "background_menu_top": "#B32A0712",
     "background_menu_element": "#C9707F",
-    "button_background": "#4A0E1F",
+    "button_background": "#B34A0E1F",
     "button_background_selected": "#B80F34",
     "dialog_background": "#2A0712",
     "menu_bar": "#7A1028",
     "menu_bar_text": "#FFFFFF",
-    "menu_overlay": "#BE2A0712",
+    "menu_overlay": "#802A0712",
     "menu_progress": "#FF4D6D",
-    "background_item": "#BF330A18",
+    "background_item": "#73661428",
     "background_item_selected": "#D87A1830",
     "background_item_disabled": "#D83A2A2A",
     "background_sponsor_intermediate": "#805A1426",
     "background_sponsor_advanced": "#807A1830",
-    "edit_box_fill": "#3D0B19",
+    "edit_box_fill": "#99500F21",
     "edit_box_fill_selected": "#5C1226",
     "settings_category": "#FF8FA0",
 }
@@ -206,14 +206,47 @@ def add_recorder_manifest(root: Path) -> None:
     manifest = MODULE + "src/main/AndroidManifest.xml"
     anchor = '<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />'
     sub_once(root, manifest, re.escape(anchor),
-             anchor + '\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />')
+             anchor + '\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />'
+             + '\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />')
     sub_once(root, manifest, r"</application>",
              '''    <activity android:name="io.github.uraniummc.recorder.RecordPermissionActivity"
             android:exported="false" android:process=":launcher" android:excludeFromRecents="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <service android:name="io.github.uraniummc.recorder.RecorderService"
-            android:exported="false" android:process=":recorder" android:foregroundServiceType="mediaProjection" />
+            android:exported="false" android:process=":recorder" android:foregroundServiceType="mediaProjection|microphone" />
     </application>''')
+
+
+def add_effects(root: Path) -> None:
+    '''Crimson glow behind every launcher screen, falling flakes in front of it.'''
+    layout = RES + "layout/activity_launcher.xml"
+    anchor = '<androidx.constraintlayout.widget.ConstraintLayout\n        android:id="@+id/top_layout"'
+    glow = '''<View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/uranium_glow"/>
+
+    '''
+    sub_once(root, layout, re.escape(anchor), glow + anchor)
+    anchor = '<ImageView\n        android:id="@+id/hair"'
+    flakes = '''<io.github.uraniummc.FlakesView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:elevation="12dp"
+        android:outlineProvider="none"
+        android:importantForAccessibility="no"/>
+
+    '''
+    sub_once(root, layout, re.escape(anchor), flakes + anchor)
+
+
+def add_mod_icons(root: Path) -> None:
+    path = JAVA + "com/movtery/zalithlauncher/ui/subassembly/filelist/FileRecyclerViewCreator.kt"
+    plain = "ContextCompat.getDrawable(context, R.drawable.ic_java)"
+    sub_once(root, path, re.escape(plain), "io.github.uraniummc.ModIcons.load(context, file) ?: " + plain)
+    off = "ContextCompat.getDrawable(context, R.drawable.ic_disabled)"
+    sub_once(root, path, re.escape(off),
+             "io.github.uraniummc.ModIcons.load(context, file)?.apply { alpha = 90 } ?: " + off)
 
 
 def rebrand(root: Path) -> None:
@@ -246,6 +279,8 @@ def rebrand(root: Path) -> None:
     add_fps_setting(root)
     add_elyby(root)
     add_recorder_manifest(root)
+    add_effects(root)
+    add_mod_icons(root)
     # Uranium's own home screen and recorder.
     shutil.copytree(Path(__file__).resolve().parent / "uranium_overlay", root, dirs_exist_ok=True)
     write_icons(root)

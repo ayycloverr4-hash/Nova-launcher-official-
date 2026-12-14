@@ -59,7 +59,7 @@
         app:layout_constraintStart_toEndOf="@id/play_layout" app:layout_constraintEnd_toEndOf="parent">
 
         <ImageView android:id="@+id/hero_image" android:layout_width="match_parent" android:layout_height="match_parent"
-            android:scaleType="centerCrop" android:src="@drawable/uranium_hero" android:contentDescription="@null"/>
+            android:scaleType="centerCrop" android:alpha="0.75" android:src="@drawable/uranium_hero" android:contentDescription="@null"/>
 
         <ImageView android:id="@+id/logo_button" android:layout_width="@dimen/_54sdp" android:layout_height="@dimen/_60sdp"
             android:src="@drawable/uranium_logo" android:contentDescription="About Uranium Launcher"

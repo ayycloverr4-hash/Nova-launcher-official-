@@ -2,7 +2,12 @@ package net.kdt.pojavlaunch.fragments;
 
 import static com.movtery.zalithlauncher.event.single.RefreshVersionsEvent.MODE.END;
 
+import android.Manifest;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.core.content.ContextCompat;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -54,6 +59,10 @@ public class MainMenuFragment extends FragmentWithAnim {
     public static final String TAG = "MainMenuFragment";
     private FragmentLauncherBinding binding;
     private AccountViewWrapper accountViewWrapper;
+
+    private final ActivityResultLauncher<String> microphoneRequest = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(),
+            granted -> EventBus.getDefault().post(new LaunchGameEvent()));
 
     public MainMenuFragment() {
         super(R.layout.fragment_launcher);
@@ -112,12 +121,21 @@ public class MainMenuFragment extends FragmentWithAnim {
             }
         });
 
-        binding.playButton.setOnClickListener(v -> EventBus.getDefault().post(new LaunchGameEvent()));
+        binding.playButton.setOnClickListener(v -> launchWithMicrophone());
 
         binding.versionName.setSelected(true);
         binding.versionInfo.setSelected(true);
 
         refreshCurrentVersion();
+    }
+
+    /** Voice chat mods need the mic. The game starts whether or not it is allowed. */
+    private void launchWithMicrophone() {
+        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            EventBus.getDefault().post(new LaunchGameEvent());
+        } else {
+            microphoneRequest.launch(Manifest.permission.RECORD_AUDIO);
+        }
     }
 
     private void openMods() {
