@@ -5,6 +5,8 @@ import shutil
 import sys
 from pathlib import Path
 
+import uranium_screens
+
 APPLICATION_ID = "io.github.uraniummc.launcher"
 APP_NAME = "Uranium Launcher"
 
@@ -281,6 +283,7 @@ def rebrand(root: Path) -> None:
     add_recorder_manifest(root)
     add_effects(root)
     add_mod_icons(root)
+    uranium_screens.apply(root, JAVA, RES)
     # Uranium's own home screen and recorder.
     shutil.copytree(Path(__file__).resolve().parent / "uranium_overlay", root, dirs_exist_ok=True)
     write_icons(root)

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<com.movtery.zalithlauncher.ui.layout.AnimConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="@dimen/_80sdp" android:background="@drawable/uranium_panel" app:ripple_for_constraint="true" tools:ignore="ContentDescription,HardcodedText" android:layout_margin="@dimen/_3sdp">
+
+    <ImageView android:id="@+id/image" android:layout_width="@dimen/_36sdp" android:layout_height="@dimen/_36sdp" android:scaleType="centerInside" android:src="@drawable/ic_file" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" android:layout_marginTop="@dimen/_10sdp" />
+
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="@dimen/_8sdp" android:orientation="vertical" app:layout_constraintTop_toBottomOf="@id/image" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" android:gravity="center_horizontal">
+
+        <TextView android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:text="File Name" android:textSize="@dimen/_11sdp" android:gravity="center" />
+
+        <LinearLayout android:id="@+id/info_layout" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:visibility="gone">
+
+            <TextView android:id="@+id/time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:text="Time" android:textSize="@dimen/_8sdp" />
+
+            <TextView android:id="@+id/size" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_8sdp" android:singleLine="true" android:text="Size" android:textSize="@dimen/_8sdp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <CheckBox android:id="@+id/check" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/_8sdp" app:layout_constraintTop_toTopOf="parent" app:layout_constraintEnd_toEndOf="parent" />
+
+<TextView android:id="@+id/mod_toggle" android:layout_width="@dimen/_40sdp" android:layout_height="@dimen/_26sdp" android:layout_marginEnd="@dimen/_8sdp" android:gravity="center" android:textColor="#FFFFFF" android:textStyle="bold" android:visibility="gone" app:layout_constraintEnd_toStartOf="@id/check" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" /></com.movtery.zalithlauncher.ui.layout.AnimConstraintLayout>

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<com.movtery.zalithlauncher.ui.layout.AnimConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="@dimen/_100sdp" android:padding="@dimen/_8sdp" android:background="@drawable/uranium_panel" app:ripple_for_constraint="true" android:layout_margin="@dimen/_3sdp" android:paddingVertical="@dimen/_6sdp">
+
+    <RadioButton android:id="@+id/radio_button" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" />
+
+    <ImageView android:id="@+id/version_icon" android:layout_width="@dimen/_34sdp" android:layout_height="@dimen/_34sdp" android:layout_marginStart="@dimen/_8sdp" android:scaleType="centerInside" android:src="@drawable/ic_minecraft" tools:ignore="ContentDescription" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" />
+
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" app:layout_constraintTop_toBottomOf="@id/version_icon" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" android:gravity="center_horizontal" android:layout_margin="@dimen/_4sdp">
+
+        <TextView android:id="@+id/version_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="marquee" android:focusable="true" android:focusableInTouchMode="true" android:marqueeRepeatLimit="marquee_forever" android:scrollHorizontally="true" android:singleLine="true" android:text="Title" tools:ignore="HardcodedText" android:gravity="center" />
+
+        <com.google.android.flexbox.FlexboxLayout android:id="@+id/version_info_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" app:flexDirection="row" app:flexWrap="wrap" app:alignItems="flex_start" app:justifyContent="center" />
+
+    </LinearLayout>
+
+    <ImageButton android:id="@+id/favorite" android:layout_width="@dimen/_24sdp" android:layout_height="@dimen/_24sdp" android:layout_marginEnd="@dimen/_8sdp" android:background="?android:attr/selectableItemBackgroundBorderless" android:scaleX="0.8" android:scaleY="0.8" android:src="@drawable/ic_favorite" tools:ignore="ContentDescription" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" />
+
+    <ImageButton android:id="@+id/operate" android:layout_width="@dimen/_24sdp" android:layout_height="@dimen/_24sdp" android:background="?android:attr/selectableItemBackgroundBorderless" android:scaleType="centerCrop" android:scaleX="0.8" android:scaleY="0.8" android:src="@drawable/ic_more" tools:ignore="ContentDescription" app:layout_constraintTop_toTopOf="parent" app:layout_constraintEnd_toEndOf="parent" />
+
+</com.movtery.zalithlauncher.ui.layout.AnimConstraintLayout>

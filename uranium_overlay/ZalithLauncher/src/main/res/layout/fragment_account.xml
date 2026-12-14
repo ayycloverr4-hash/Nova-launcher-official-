@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/fragment_menu_main" android:layout_width="fill_parent" android:layout_height="fill_parent" android:background="@android:color/transparent" android:gravity="top" android:orientation="vertical">
+
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/account_menu" android:layout_width="0dp" android:layout_height="match_parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout android:id="@+id/login_cards" android:layout_width="0dp" android:layout_height="0dp" android:layout_margin="@dimen/_3sdp" android:orientation="horizontal" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toTopOf="@id/account_type_layout" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"><LinearLayout android:id="@+id/card_microsoft" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="@dimen/_3sdp" android:orientation="vertical" android:gravity="center" android:padding="@dimen/_8sdp" android:background="@drawable/uranium_panel" android:clickable="true" android:focusable="true"><ImageView android:layout_width="@dimen/_40sdp" android:layout_height="@dimen/_40sdp" android:src="@drawable/uranium_ic_microsoft" android:importantForAccessibility="no" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Microsoft" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="@dimen/_16sdp" android:layout_marginTop="@dimen/_8sdp" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Your bought copy. All servers." android:textColor="#FFD0D8" android:gravity="center" android:textSize="@dimen/_10sdp" /></LinearLayout><LinearLayout android:id="@+id/card_local" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="@dimen/_3sdp" android:orientation="vertical" android:gravity="center" android:padding="@dimen/_8sdp" android:background="@drawable/uranium_panel" android:clickable="true" android:focusable="true"><ImageView android:layout_width="@dimen/_40sdp" android:layout_height="@dimen/_40sdp" android:src="@drawable/uranium_ic_person" android:importantForAccessibility="no" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Local" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="@dimen/_16sdp" android:layout_marginTop="@dimen/_8sdp" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Offline play with a username." android:textColor="#FFD0D8" android:gravity="center" android:textSize="@dimen/_10sdp" /></LinearLayout><LinearLayout android:id="@+id/card_elyby" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="@dimen/_3sdp" android:orientation="vertical" android:gravity="center" android:padding="@dimen/_8sdp" android:background="@drawable/uranium_panel" android:clickable="true" android:focusable="true"><ImageView android:layout_width="@dimen/_40sdp" android:layout_height="@dimen/_40sdp" android:src="@drawable/uranium_ic_key" android:importantForAccessibility="no" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ely.by" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="@dimen/_16sdp" android:layout_marginTop="@dimen/_8sdp" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ely.by account and skins." android:textColor="#FFD0D8" android:gravity="center" android:textSize="@dimen/_10sdp" /></LinearLayout></LinearLayout><androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/account_type_layout" android:layout_width="0dp" android:layout_height="wrap_content" android:background="@drawable/uranium_panel" android:padding="@dimen/_2sdp" app:layout_constraintBottom_toTopOf="@+id/accounts_recycler" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" android:layout_margin="@dimen/_6sdp">
+
+            <com.angcyo.tablayout.DslTabLayout android:id="@+id/account_type_tab" android:layout_width="0dp" android:layout_height="wrap_content" android:paddingVertical="@dimen/_4sdp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintEnd_toStartOf="@id/add_server" app:tab_deselect_color="@color/black_or_white" app:tab_select_color="@color/black_or_white">
+
+                <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout android:id="@+id/add_microsoft_account" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/_8sdp">
+
+                    <ImageView android:id="@+id/add_microsoft_image" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:src="@drawable/ic_add" tools:ignore="ContentDescription" />
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_toEndOf="@id/add_microsoft_image" android:paddingHorizontal="@dimen/_8sdp" android:text="@string/account_microsoft_account" />
+
+                </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+
+                <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout android:id="@+id/add_local_account" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/_8sdp">
+
+                    <ImageView android:id="@+id/add_local_image" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:src="@drawable/ic_add" tools:ignore="ContentDescription" />
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_toEndOf="@id/add_local_image" android:paddingHorizontal="@dimen/_8sdp" android:text="@string/account_local_account" />
+
+                </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+
+            </com.angcyo.tablayout.DslTabLayout>
+
+            <ImageView android:id="@+id/add_server" android:layout_width="@dimen/_24sdp" android:layout_height="@dimen/_24sdp" android:layout_marginEnd="@dimen/_8sdp" android:scaleType="centerCrop" android:scaleX="0.92" android:scaleY="0.92" android:background="?android:attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_more" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" tools:ignore="ContentDescription" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/accounts_recycler" android:layout_width="0dp" android:layout_height="@dimen/_62sdp" android:paddingHorizontal="@dimen/_8sdp" android:paddingVertical="@dimen/_4sdp" android:background="@drawable/uranium_panel" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" android:layout_margin="@dimen/_6sdp" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/operation_layout" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent" android:visibility="gone">
+
+        <View android:id="@+id/shadowView" android:layout_width="@dimen/_4sdp" android:layout_height="match_parent" android:background="@drawable/shadow_gradient_right" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/operation_main_layout" android:layout_width="0dp" android:layout_height="match_parent" android:background="@color/menu_overlay" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/shadowView">
+
+            <com.movtery.zalithlauncher.ui.view.AnimButton android:id="@+id/return_button" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="@dimen/_8sdp" android:layout_marginBottom="@dimen/_8sdp" android:text="@string/generic_return" android:textAllCaps="true" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" tools:ignore="MissingConstraints" />
+
+            <include android:id="@+id/view_account" layout="@layout/view_account" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintBottom_toTopOf="@id/return_button" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
