@@ -40,6 +40,10 @@ public class OutplayClient implements ClientModInitializer {
 
         // Touch players have no Right Shift, so there is also an OY button.
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
+            // Weather on every menu that is not inside a world.
+            ScreenEvents.afterRender(screen).register((s, graphics, mouseX, mouseY, delta) -> {
+                if (client.level == null) Winter.weather(graphics);
+            });
             if (screen instanceof TitleScreen || screen instanceof PauseScreen) {
                 Screens.getButtons(screen).add(Button.builder(Component.literal("OY"),
                         b -> client.setScreen(new OutplayScreen(screen))).bounds(4, 4, 32, 20).build());
