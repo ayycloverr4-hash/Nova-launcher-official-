@@ -251,6 +251,14 @@ def add_mod_icons(root: Path) -> None:
              "io.github.uraniummc.ModIcons.load(context, file)?.apply { alpha = 90 } ?: " + off)
 
 
+def add_default_servers(root: Path) -> None:
+    '''Put the built-in servers in the multiplayer list before every launch.'''
+    anchor = "            launch(activity, account, minecraftVersion, javaRuntime, customArgs)\n"
+    code = "            io.github.uraniummc.DefaultServers.ensure(minecraftVersion.getGameDir())\n"
+    sub_once(root, JAVA + "com/movtery/zalithlauncher/launch/LaunchGame.kt",
+             re.escape(anchor), code + anchor)
+
+
 def rebrand(root: Path) -> None:
     props = MODULE + "gradle.properties"
     sub_once(root, props, r"(?m)^launcher_name=[^\n]*$", "launcher_name=UraniumLauncher")
@@ -283,6 +291,7 @@ def rebrand(root: Path) -> None:
     add_recorder_manifest(root)
     add_effects(root)
     add_mod_icons(root)
+    add_default_servers(root)
     uranium_screens.apply(root, JAVA, RES)
     # Uranium's own home screen and recorder.
     shutil.copytree(Path(__file__).resolve().parent / "uranium_overlay", root, dirs_exist_ok=True)
